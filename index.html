@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>طلب المنتج</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #f6f6f6, #eaeaea);
+      margin: 0;
+      padding: 0;
+    }
+    .box {
+      max-width: 420px;
+      background: #fff;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .product-img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+    .title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .price-main {
+      text-align: center;
+      font-size: 22px;
+      color: #ff9800;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .qty-box button {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: none;
+      background: #ddd;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .summary {
+      background: #fafafa;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 15px;
+      font-size: 15px;
+    }
+    .summary div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .summary .total {
+      font-weight: bold;
+      color: #ff9800;
+    }
+    #orderBtn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: linear-gradient(135deg, #25D366, #1ebe5d);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================= الإعدادات (التاجر يبدّل هنا فقط) ================= -->
+<script>
+var SETTINGS = {
+  productName: "ساعة رجالية",
+  productPrice: 3000,
+  productImage: "https://via.placeholder.com/400x400.png?text=Product",
+  whatsapp: "+213673021210",
+
+  deliveryPrices: {
+    "أدرار": 1400, "الشلف": 800, "الأغواط": 900, "أم البواقي": 800,
+    "باتنة": 800, "بجاية": 700, "بسكرة": 900, "بشار": 1200,
+    "البليدة": 500, "البويرة": 700, "تمنراست": 1600, "تبسة": 800,
+    "تلمسان": 900, "تيارت": 900, "تيزي وزو": 600, "الجزائر": 400,
+    "الجلفة": 900, "جيجل": 800, "سطيف": 700, "سعيدة": 900,
+    "سكيكدة": 800, "سيدي بلعباس": 900, "عنابة": 800, "قالمة": 800,
+    "قسنطينة": 700, "المدية": 700, "مستغانم": 800, "المسيلة": 900,
+    "معسكر": 900, "ورقلة": 1100, "وهران": 600, "البيض": 1100,
+    "إليزي": 1600, "برج بوعريريج": 700, "بومرداس": 500,
+    "الطارف": 800, "تندوف": 1600, "تيسمسيلت": 900,
+    "الوادي": 1100, "خنشلة": 900, "سوق أهراس": 800,
+    "تيبازة": 600, "ميلة": 800, "عين الدفلى": 700,
+    "النعامة": 1100, "عين تموشنت": 800,
+    "غرداية": 1000, "غليزان": 800,
+    "توقرت": 1100, "جانت": 1600,
+    "المغير": 1100, "المنيعة": 1000
+  }
+};
+</script>
+<!-- ================================================================ -->
+
+<div class="box">
+
+  <img id="productImg" class="product-img" src="">
+
+  <div class="title" id="productName"></div>
+  <div class="price-main" id="productPrice"></div>
+
+  <label>الاسم الكامل</label>
+  <input type="text" id="name">
+
+  <label>رقم الهاتف</label>
+  <input type="tel" id="phone">
+
+  <label>الكمية</label>
+  <div class="qty-box">
+    <button type="button" id="minus">−</button>
+    <input type="number" id="qty" value="1" min="1">
+    <button type="button" id="plus">+</button>
+  </div>
+
+  <label>الولاية</label>
+  <select id="wilaya">
+    <option value="">اختر الولاية</option>
+  </select>
+
+  <div class="summary">
+    <div>
+      <span>سعر التوصيل</span>
+      <span><b><span id="delivery">0</span> دج</b></span>
+    </div>
+    <div class="total">
+      <span>الإجمالي</span>
+      <span><span id="total"></span> دج</span>
+    </div>
+  </div>
+
+  <button id="orderBtn">اطلب الآن عبر واتساب</button>
+
+</div>
+
+<script>
+var qtyInput = document.getElementById("qty");
+var delivery = 0;
+
+document.getElementById("productName").innerText = SETTINGS.productName;
+document.getElementById("productPrice").innerText = SETTINGS.productPrice + " دج";
+document.getElementById("productImg").src = SETTINGS.productImage;
+
+var wilayaSelect = document.getElementById("wilaya");
+for (var w in SETTINGS.deliveryPrices) {
+  var opt = document.createElement("option");
+  opt.value = w;
+  opt.textContent = w;
+  wilayaSelect.appendChild(opt);
+}
+
+function updateTotal() {
+  var qty = parseInt(qtyInput.value) || 1;
+  document.getElementById("total").innerText =
+    (SETTINGS.productPrice * qty) + delivery;
+}
+updateTotal();
+
+document.getElementById("plus").onclick = function () {
+  qtyInput.value = parseInt(qtyInput.value) + 1;
+  updateTotal();
+};
+document.getElementById("minus").onclick = function () {
+  if (qtyInput.value > 1) {
+    qtyInput.value--;
+    updateTotal();
+  }
+};
+qtyInput.oninput = updateTotal;
+
+wilayaSelect.onchange = function () {
+  delivery = SETTINGS.deliveryPrices[this.value] || 0;
+  document.getElementById("delivery").innerText = delivery;
+  updateTotal();
+};
+
+document.getElementById("orderBtn").onclick = function () {
+  var name = document.getElementById("name").value;
+  var phone = document.getElementById("phone").value;
+  var wilaya = wilayaSelect.value;
+  var qty = qtyInput.value;
+  var total = document.getElementById("total").innerText;
+
+  if (!name || !phone || !wilaya) {
+    alert("يرجى ملء جميع الحقول");
+    return;
+  }
+
+  var msg =
+    "طلب جديد:\n" +
+    "الاسم: " + name + "\n" +
+    "الهاتف: " + phone + "\n" +
+    "الولاية: " + wilaya + "\n" +
+    "المنتج: " + SETTINGS.productName + "\n" +
+    "الكمية: " + qty + "\n" +
+    "الإجمالي: " + total + " دج";
+
+  window.open(
+    "https://wa.me/" + SETTINGS.whatsapp +
+    "?text=" + encodeURIComponent(msg),
+    "_blank"
+  );
+};
+</script>
+
+</body>
+</html>
